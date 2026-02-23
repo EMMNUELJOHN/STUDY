@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenova Study — Study Smarter. Achieve More.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #122040;
+    --navy3: #1a3060;
+    --blue: #1e4db7;
+    --blue-light: #2563eb;
+    --accent: #3b82f6;
+    --gold: #f59e0b;
+    --white: #ffffff;
+    --off-white: #f8faff;
+    --gray: #64748b;
+    --gray-light: #e2e8f0;
+    --success: #10b981;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(10,22,40,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 70px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--blue-light); }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--navy);
+    color: white;
+  }
+
+  .nav-bell {
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: relative;
+  }
+
+  /* ===== PAGES ===== */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 70px;
+  }
+  .page.active { display: block; }
+
+  /* ===== HOME PAGE ===== */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 100px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%; left: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(30,77,183,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(59,130,246,0.2);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #93c5fd;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #93c5fd;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: #94a3b8;
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--blue-light);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-primary:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.4); }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  /* Quote banner */
+  .quote-banner {
+    background: var(--off-white);
+    border-top: 3px solid var(--blue-light);
+    padding: 32px 40px;
+    text-align: center;
+  }
+
+  .quote-banner .quote-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 10px;
+  }
+
+  #daily-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    font-style: italic;
+  }
+
+  /* Features */
+  .section {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(37,99,235,0.08);
+    color: var(--blue-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+
+  .section-header p {
+    color: var(--gray);
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: var(--off-white);
+    border: 1px solid var(--gray-light);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--blue-light);
+    box-shadow: 0 8px 32px rgba(37,99,235,0.1);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h3 {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: var(--navy);
+  }
+
+  .feature-card p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Testimonials */
+  .testimonials-section {
+    background: var(--navy);
+    padding: 80px 40px;
+    color: white;
+  }
+
+  .testimonials-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonials-inner .section-header h2 { color: white; }
+  .testimonials-inner .section-tag { background: rgba(255,255,255,0.1); color: #93c5fd; }
+  .testimonials-inner .section-header p { color: #94a3b8; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .testimonial-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
+  .testimonial-card p { color: #cbd5e1; font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px; }
+  .testimonial-author { color: #93c5fd; font-weight: 600; font-size: 0.85rem; }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+    padding: 80px 40px;
+    text-align: center;
+    color: white;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+
+  .cta-section p { color: #93c5fd; margin-bottom: 32px; font-size: 1.05rem; }
+
+  /* ===== TOOLS PAGES ===== */
+  .page-header {
+    background: var(--navy);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+
+  .page-header p { color: #94a3b8; font-size: 1rem; }
+
+  .tool-section {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 24px 80px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--gray-light);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--gray-light);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--navy);
+    background: var(--off-white);
+    transition: border-color 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue-light);
+    background: white;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .btn-add {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-add:hover { background: var(--blue); transform: translateY(-1px); }
+
+  .items-list { margin-top: 20px; }
+
+  .item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--off-white);
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+
+  .item-row .item-info { flex: 1; }
+  .item-row .item-title { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .item-row .item-sub { font-size: 0.8rem; color: var(--gray); margin-top: 2px; }
+
+  .btn-delete {
+    background: none;
+    border: 1px solid #fca5a5;
+    color: #ef4444;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+
+  .btn-delete:hover { background: #fef2f2; }
+
+  .btn-complete {
+    background: none;
+    border: 1px solid #6ee7b7;
+    color: var(--success);
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+
+  .btn-complete:hover { background: #f0fdf4; }
+
+  .progress-bar-wrap {
+    background: var(--gray-light);
+    border-radius: 20px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue-light), var(--accent));
+    border-radius: 20px;
+    transition: width 0.4s;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-box {
+    background: var(--off-white);
+    border: 1px solid var(--gray-light);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-box .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blue-light);
+  }
+
+  .stat-box .stat-label { font-size: 0.8rem; color: var(--gray); margin-top: 4px; }
+
+  /* Timetable */
+  .timetable-grid {
+    overflow-x: auto;
+  }
+
+  .tt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 600px;
+  }
+
+  .tt-table th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .tt-table td {
+    border: 1px solid var(--gray-light);
+    padding: 8px;
+    vertical-align: top;
+    min-height: 60px;
+    min-width: 90px;
+  }
+
+  .tt-session {
+    background: var(--blue-light);
+    color: white;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tt-session button { background: none; border: none; color: white; cursor: pointer; font-size: 0.7rem; }
+
+  /* Countdown */
+  .countdown-card {
+    background: var(--navy);
+    color: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .countdown-card .exam-name { font-weight: 700; font-size: 1.05rem; }
+  .countdown-card .exam-sub { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
+
+  .countdown-digits {
+    display: flex;
+    gap: 12px;
+  }
+
+  .cd-unit {
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 16px;
+  }
+
+  .cd-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .cd-label { font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Syllabus */
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--off-white);
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .topic-row input[type=checkbox] {
+    width: 18px; height: 18px;
+    accent-color: var(--blue-light);
+    flex-shrink: 0;
+  }
+
+  .topic-row.done .topic-text { text-decoration: line-through; color: var(--gray); }
+  .topic-text { flex: 1; font-size: 0.9rem; font-weight: 500; }
+  .topic-subject { font-size: 0.75rem; color: var(--blue-light); font-weight: 600; }
+
+  /* ===== PROFILE PAGE ===== */
+  .profile-hero {
+    background: var(--navy);
+    padding: 60px 40px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+  }
+
+  .avatar-wrap {
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.1);
+    border: 3px solid var(--blue-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+  .profile-name { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; }
+  .profile-email { color: #94a3b8; font-size: 0.9rem; margin-top: 4px; }
+
+  .profile-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .ps-item { text-align: center; }
+  .ps-num { font-family: 'Space Mono', monospace; font-size: 1.6rem; font-weight: 700; color: #93c5fd; }
+  .ps-label { font-size: 0.75rem; color: #94a3b8; margin-top: 2px; }
+
+  /* ===== BRANDS PAGE ===== */
+  .brands-hero {
+    background: var(--navy);
+    padding: 80px 40px;
+    text-align: center;
+    color: white;
+  }
+
+  .brands-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .brands-hero p { color: #94a3b8; font-size: 1.05rem; max-width: 500px; margin: 0 auto; }
+
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 40px 60px;
+  }
+
+  .brand-card {
+    border: 2px solid var(--gray-light);
+    border-radius: 20px;
+    padding: 36px 28px;
+    background: white;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brand-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-light), var(--accent));
+  }
+
+  .brand-card:hover {
+    border-color: var(--blue-light);
+    box-shadow: 0 16px 48px rgba(37,99,235,0.12);
+    transform: translateY(-6px);
+  }
+
+  .brand-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .badge-live { background: #dcfce7; color: #16a34a; }
+  .badge-upcoming { background: #fef3c7; color: #d97706; }
+  .badge-ebook { background: #ede9fe; color: #7c3aed; }
+
+  .brand-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .brand-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .brand-card p { color: var(--gray); font-size: 0.88rem; line-height: 1.6; margin-bottom: 20px; }
+
+  .brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .brand-btn-primary { background: var(--navy); color: white; }
+  .brand-btn-primary:hover { background: var(--blue); }
+
+  .brand-btn-preorder { background: var(--gold); color: var(--navy); }
+  .brand-btn-preorder:hover { background: #d97706; color: white; }
+
+  .brand-btn-outline { background: transparent; color: var(--blue-light); border: 1.5px solid var(--blue-light); }
+  .brand-btn-outline:hover { background: var(--blue-light); color: white; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: white;
+    padding: 60px 40px 32px;
+  }
+
+  .footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand h3 span { color: #93c5fd; }
+  .footer-brand p { color: #94a3b8; font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; }
+
+  .social-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .social-link:hover { background: var(--blue-light); transform: translateY(-2px); }
+
+  .footer-col h4 { font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; color: #93c5fd; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: #94a3b8; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; cursor: pointer; }
+  .footer-col ul li a:hover { color: white; }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p { color: #64748b; font-size: 0.82rem; }
+
+  /* ===== NOTIFICATION ===== */
+  .notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    font-size: 0.88rem;
+    transform: translateX(120%);
+    transition: transform 0.3s;
+    max-width: 300px;
+  }
+
+  .notification.show { transform: translateX(0); }
+  .notification strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+  .notification span { color: #94a3b8; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 4px; }
+    .nav-links a { padding: 6px 10px; font-size: 0.8rem; }
+    .hero { padding: 60px 20px 60px; }
+    .section { padding: 60px 20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .profile-stats { gap: 20px; }
+    .countdown-card { flex-direction: column; }
+    .brands-grid { padding: 0 20px 40px; }
+  }
+
+  @media (max-width: 500px) {
+    .nav-links a { padding: 6px 8px; font-size: 0.75rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Timetable slot view */
+  .day-view {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .day-col { min-width: 90px; }
+  .day-col-header {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 10px 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .day-col-body {
+    background: var(--off-white);
+    border: 1px solid var(--gray-light);
+    border-radius: 0 0 8px 8px;
+    padding: 8px;
+    min-height: 120px;
+  }
+
+  .reminder-banner {
+    background: rgba(37,99,235,0.08);
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    color: var(--blue-light);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">Zenova <span>Study</span></div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home',this)">Home</a></li>
+    <li><a href="#" onclick="showPage('profile',this)">Profile</a></li>
+    <li><a href="#" onclick="showPage('timetable',this)">Timetable</a></li>
+    <li><a href="#" onclick="showPage('goals',this)">Goals</a></li>
+    <li><a href="#" onclick="showPage('exams',this)">Exams</a></li>
+    <li><a href="#" onclick="showPage('syllabus',this)">Syllabus</a></li>
+    <li><a href="#" onclick="showPage('brands',this)">Brands</a></li>
+  </ul>
+  <div class="nav-bell" onclick="showReminder()" title="Reminders">🔔</div>
+</nav>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <strong id="notif-title">Reminder</strong>
+  <span id="notif-body"></span>
+</div>
+
+<!-- ====================== HOME PAGE ====================== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">✦ Your Academic Edge</div>
+      <h1>Study Smarter.<br><em>Achieve More.</em></h1>
+      <p>Zenova Study is your all-in-one academic companion — track goals, manage time, and crush every exam.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('goals', null)">Get Started Free</button>
+        <button class="btn-secondary" onclick="showPage('timetable', null)">View Timetable</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-banner">
+    <div class="quote-label">✦ Daily Inspiration</div>
+    <div id="daily-quote">"Loading your daily wisdom..."</div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">Why Zenova Study?</div>
+      <h2>Everything You Need to Stay Focused</h2>
+      <p>Organised, ahead, and always motivated — that's the Zenova way.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Goal Tracking</h3>
+        <p>Set short and long-term academic goals and track your progress every step of the way.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Smart Timetable</h3>
+        <p>Plan your study sessions with a visual weekly timetable and get timely reminders.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Syllabus Tracker</h3>
+        <p>Never lose track of your topics. Mark what you've covered and see how far you've come.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏳</div>
+        <h3>Exam Countdown</h3>
+        <p>Know exactly how many days, hours, and minutes you have before each exam. No surprises.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Focus-Boosting</h3>
+        <p>Daily motivational quotes and structured planning help you stay in the right mindset.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Better Results</h3>
+        <p>Students who plan consistently perform significantly better. Zenova keeps you consistent.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonials-section">
+    <div class="testimonials-inner">
+      <div class="section-header">
+        <div class="section-tag">What Students Say</div>
+        <h2>Real Feedback from Real Students</h2>
+        <p>Thousands of students trust Zenova Study to reach their academic potential.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Zenova Study completely changed how I prepare for exams. The countdown feature keeps me on my toes and the timetable is super easy to use."</p>
+          <div class="testimonial-author">— Amara T., University Student</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I love the motivation quotes on the homepage. Every time I open the app I feel ready to study. The syllabus tracker is also a game-changer."</p>
+          <div class="testimonial-author">— David O., A-Level Student</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Setting goals and tracking them weekly has made me so much more productive. Zenova Study is the best study tool I've ever used."</p>
+          <div class="testimonial-author">— Chisom N., Secondary School Student</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2>Ready to Level Up?</h2>
+    <p>Join thousands of students using Zenova Study to reach their academic potential.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="showPage('goals',null)" style="background:white;color:var(--navy);">Try Zenova Study Free</button>
+      <a class="btn-secondary" href="https://whatsapp.com/channel/0029VbCH1j60wak1HKVmfG3I" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;">Join Our Community</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Zenova <span>Study</span></h3>
+        <p>Your all-in-one academic productivity companion. Plan, track, and achieve more with Zenova.</p>
+        <div class="social-links">
+          <a class="social-link" href="https://www.instagram.com/zenovaofficial188/" target="_blank" title="Instagram">📸</a>
+          <a class="social-link" href="https://web.facebook.com/profile.php?id=61588573439813" target="_blank" title="Facebook">👥</a>
+          <a class="social-link" href="https://www.tiktok.com/@zenovaofficial188" target="_blank" title="TikTok">🎵</a>
+          <a class="social-link" href="https://whatsapp.com/channel/0029VbCH1j60wak1HKVmfG3I" target="_blank" title="WhatsApp">💬</a>
+          <a class="social-link" href="mailto:zenovaofficial188@gmail.com" title="Email">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home',null)">Home</a></li>
+          <li><a onclick="showPage('goals',null)">Goals</a></li>
+          <li><a onclick="showPage('timetable',null)">Timetable</a></li>
+          <li><a onclick="showPage('exams',null)">Exam Countdown</a></li>
+          <li><a onclick="showPage('syllabus',null)">Syllabus</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Zenova</h4>
+        <ul>
+          <li><a onclick="showPage('brands',null)">Our Brands</a></li>
+          <li><a href="mailto:zenovaofficial188@gmail.com">Contact Us</a></li>
+          <li><a href="https://whatsapp.com/channel/0029VbCH1j60wak1HKVmfG3I" target="_blank">WhatsApp Channel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Zenova Study · A Zenova Brand · zenovaofficial188@gmail.com</p>
+      <p>Built with 💙 for students</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ====================== PROFILE PAGE ====================== -->
+<div class="page" id="page-profile">
+  <div class="profile-hero">
+    <div class="avatar-wrap" id="avatar-display">👤</div>
+    <div class="profile-name" id="profile-display-name">Your Name</div>
+    <div class="profile-email" id="profile-display-email">your@email.com</div>
+    <div class="profile-stats">
+      <div class="ps-item">
+        <div class="ps-num" id="ps-goals">0</div>
+        <div class="ps-label">Goals</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-num" id="ps-exams">0</div>
+        <div class="ps-label">Exams</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-num" id="ps-progress">0%</div>
+        <div class="ps-label">Progress</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-section">
+    <div class="card">
+      <h3>📝 Edit Profile</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="prof-name" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="prof-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>School / University</label>
+        <input type="text" id="prof-school" placeholder="Your institution">
+      </div>
+      <div class="form-group">
+        <label>Study Level</label>
+        <select id="prof-level">
+          <option value="">Select level</option>
+          <option>Secondary School</option>
+          <option>A-Level / College</option>
+          <option>Undergraduate</option>
+          <option>Postgraduate</option>
+          <option>Professional</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Bio / Study Goal</label>
+        <textarea id="prof-bio" rows="3" placeholder="What are you working towards?"></textarea>
+      </div>
+      <button class="btn-add" onclick="saveProfile()">💾 Save Profile</button>
+    </div>
+  </div>
+
+  <footer style="background:var(--navy);color:white;padding:24px 40px;text-align:center;">
+    <p style="color:#64748b;font-size:0.82rem;">© 2025 Zenova Study · A Zenova Brand</p>
+  </footer>
+</div>
+
+<!-- ====================== TIMETABLE PAGE ====================== -->
+<div class="page" id="page-timetable">
+  <div class="page-header">
+    <h1>⏰ Weekly Timetable</h1>
+    <p>Plan your study sessions — click any slot to add a class</p>
+  </div>
+
+  <div class="tool-section" style="max-width:900px;">
+    <div class="card">
+      <h3>➕ Add Study Session</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="tt-subject" placeholder="e.g. Mathematics">
+        </div>
+        <div class="form-group">
+          <label>Day</label>
+          <select id="tt-day">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Start Time</label>
+          <input type="time" id="tt-start">
+        </div>
+        <div class="form-group">
+          <label>End Time</label>
+          <input type="time" id="tt-end">
+        </div>
+      </div>
+      <button class="btn-add" onclick="addSession()">+ Add Session</button>
+    </div>
+
+    <div class="card">
+      <h3>📅 This Week</h3>
+      <div class="day-view" id="timetable-view"></div>
+    </div>
+  </div>
+
+  <footer style="background:var(--navy);color:white;padding:24px 40px;text-align:center;">
+    <p style="color:#64748b;font-size:0.82rem;">© 2025 Zenova Study · A Zenova Brand</p>
+  </footer>
+</div>
+
+<!-- ====================== GOALS PAGE ====================== -->
+<div class="page" id="page-goals">
+  <div class="page-header">
+    <h1>🎯 My Goals</h1>
+    <p>Set meaningful goals and track your progress</p>
+  </div>
+
+  <div class="tool-section">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num" id="goals-total">0</div><div class="stat-label">Total Goals</div></div>
+      <div class="stat-box"><div class="stat-num" id="goals-done">0</div><div class="stat-label">Completed</div></div>
+      <div class="stat-box"><div class="stat-num" id="goals-pct">0%</div><div class="stat-label">Progress</div></div>
+    </div>
+
+    <div class="card">
+      <h3>➕ Add New Goal</h3>
+      <div class="form-group">
+        <label>Goal Title</label>
+        <input type="text" id="goal-title" placeholder="e.g. Score 80% in Maths exam">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Target Date</label>
+          <input type="date" id="goal-date">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="goal-cat">
+            <option>Short-term</option>
+            <option>Mid-term</option>
+            <option>Long-term</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes (optional)</label>
+        <textarea id="goal-notes" rows="2" placeholder="Any extra details..."></textarea>
+      </div>
+      <button class="btn-add" onclick="addGoal()">+ Add Goal</button>
+    </div>
+
+    <div class="items-list" id="goals-list"></div>
+  </div>
+
+  <footer style="background:var(--navy);color:white;padding:24px 40px;text-align:center;">
+    <p style="color:#64748b;font-size:0.82rem;">© 2025 Zenova Study · A Zenova Brand</p>
+  </footer>
+</div>
+
+<!-- ====================== EXAMS PAGE ====================== -->
+<div class="page" id="page-exams">
+  <div class="page-header">
+    <h1>⏳ Exam Countdown</h1>
+    <p>Know exactly how much time you have left</p>
+  </div>
+
+  <div class="tool-section">
+    <div class="card">
+      <h3>➕ Add Exam</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Exam Name</label>
+          <input type="text" id="exam-name" placeholder="e.g. JAMB 2025">
+        </div>
+        <div class="form-group">
+          <label>Subject / Board</label>
+          <input type="text" id="exam-subject" placeholder="e.g. Mathematics / UTME">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Exam Date & Time</label>
+        <input type="datetime-local" id="exam-date">
+      </div>
+      <button class="btn-add" onclick="addExam()">+ Add Exam</button>
+    </div>
+
+    <div id="exams-list"></div>
+  </div>
+
+  <footer style="background:var(--navy);color:white;padding:24px 40px;text-align:center;">
+    <p style="color:#64748b;font-size:0.82rem;">© 2025 Zenova Study · A Zenova Brand</p>
+  </footer>
+</div>
+
+<!-- ====================== SYLLABUS PAGE ====================== -->
+<div class="page" id="page-syllabus">
+  <div class="page-header">
+    <h1>📚 Syllabus Tracker</h1>
+    <p>Track topics across all your subjects</p>
+  </div>
+
+  <div class="tool-section">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num" id="syl-total">0</div><div class="stat-label">Total Topics</div></div>
+      <div class="stat-box"><div class="stat-num" id="syl-done">0</div><div class="stat-label">Covered</div></div>
+      <div class="stat-box"><div class="stat-num" id="syl-pct">0%</div><div class="stat-label">Progress</div></div>
+    </div>
+
+    <div class="card">
+      <h3>➕ Add Subject / Topic</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Subject Name</label>
+          <input type="text" id="syl-subject" placeholder="e.g. Physics">
+        </div>
+        <div class="form-group">
+          <label>Topic</label>
+          <input type="text" id="syl-topic" placeholder="e.g. Newton's Laws">
+        </div>
+      </div>
+      <button class="btn-add" onclick="addTopic()">+ Add Topic</button>
+    </div>
+
+    <div id="topics-list"></div>
+  </div>
+
+  <footer style="background:var(--navy);color:white;padding:24px 40px;text-align:center;">
+    <p style="color:#64748b;font-size:0.82rem;">© 2025 Zenova Study · A Zenova Brand</p>
+  </footer>
+</div>
+
+<!-- ====================== BRANDS PAGE ====================== -->
+<div class="page" id="page-brands">
+  <div class="brands-hero">
+    <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#93c5fd;margin-bottom:16px;">✦ The Zenova Ecosystem</div>
+    <h1>Our Brands</h1>
+    <p>Explore all Zenova products — tools, trackers, and resources built to help you succeed.</p>
+  </div>
+
+  <div class="brands-grid">
+
+    <!-- Zenova Study (current) -->
+    <div class="brand-card">
+      <span class="brand-badge badge-live">🟢 Live</span>
+      <div class="brand-icon">📖</div>
+      <h3>Zenova Study</h3>
+      <p>Your all-in-one academic companion — track goals, manage your timetable, countdown to exams, and stay on top of your syllabus.</p>
+      <a class="brand-btn brand-btn-outline" href="#" onclick="showPage('home',null)">You're Here ✓</a>
+    </div>
+
+    <!-- Zenova Main -->
+    <div class="brand-card">
+      <span class="brand-badge badge-live">🟢 Live</span>
+      <div class="brand-icon">🌐</div>
+      <h3>Zenova Main Website</h3>
+      <p>The central hub of the Zenova brand. Discover all our products, updates, and announcements in one place.</p>
+      <a class="brand-btn brand-btn-primary" href="https://emmnueljohn.github.io/MAIN/" target="_blank">Visit Website →</a>
+    </div>
+
+    <!-- Zenova SatPrep -->
+    <div class="brand-card">
+      <span class="brand-badge badge-live">🟢 Live</span>
+      <div class="brand-icon">📐</div>
+      <h3>Zenova SatPrep</h3>
+      <p>Dedicated SAT preparation tools and resources to help you ace the SAT with confidence and precision.</p>
+<button class="brand-btn brand-btn-outline" disabled style="opacity:0.5;cursor:not-allowed;">Coming Soon</button>
+    </div>
+
+    <!-- Zenova JAMB Tracker -->
+    <div class="brand-card">
+      <span class="brand-badge badge-live">🟢 Live</span>
+      <div class="brand-icon">🧭</div>
+      <h3>Zenova JAMB Tracker</h3>
+      <p>Track your JAMB preparation progress, manage your topics, and stay ready for exam day. Preorder now to get early access.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="brand-btn brand-btn-preorder" href="https://emmnueljohn.github.io/Registration/" target="_blank">🔖 Preorder Now</a>
+      </div>
+    </div>
+
+    <!-- Zenova Desmos Prep (Upcoming) -->
+    <div class="brand-card">
+      <span class="brand-badge badge-upcoming">🔜 Coming Soon</span>
+      <div class="brand-icon">📊</div>
+      <h3>Zenova Desmos Prep</h3>
+      <p>Master the Desmos graphing calculator for your exams. Interactive prep tools to sharpen your graphing and calculation skills.</p>
+      <button class="brand-btn brand-btn-outline" disabled style="opacity:0.5;cursor:not-allowed;">Coming Soon</button>
+    </div>
+
+    <!-- Ebook: Study Smarter -->
+    <div class="brand-card">
+      <span class="brand-badge badge-ebook">📗 eBook</span>
+      <div class="brand-icon">💡</div>
+      <h3>Study Smarter, Win Bigger</h3>
+      <p>A comprehensive guide packed with proven study strategies, exam tips, and mindset shifts to help you perform at your absolute best.</p>
+      <a class="brand-btn brand-btn-preorder" href="https://emmnueljohn.github.io/Registration/" target="_blank">🔖 Preorder Now</a>
+    </div>
+
+    <!-- Ebook: 5 Things -->
+    <div class="brand-card">
+      <span class="brand-badge badge-ebook">📗 eBook</span>
+      <div class="brand-icon">⚠️</div>
+      <h3>5 Things That Can Make You Fail JAMB (& How to Fix Them)</h3>
+      <p>Discover the five most common mistakes JAMB candidates make — and the exact steps to avoid them and secure your score.</p>
+      <a class="brand-btn brand-btn-preorder" href="https://emmnueljohn.github.io/Registration/" target="_blank">🔖 Preorder Now</a>
+    </div>
+
+    <!-- Ebook: Physics & Maths -->
+    <div class="brand-card">
+      <span class="brand-badge badge-ebook">📗 eBook</span>
+      <div class="brand-icon">🔬</div>
+      <h3>Physics & Maths Formulas to Know for JAMB</h3>
+      <p>The ultimate formula reference guide for JAMB candidates — every essential Physics and Mathematics formula you need to know, clearly explained.</p>
+      <a class="brand-btn brand-btn-preorder" href="https://emmnueljohn.github.io/Registration/" target="_blank">🔖 Preorder Now</a>
+    </div>
+
+  </div>
+
+  <!-- Social CTA -->
+  <div style="background:var(--navy);padding:60px 40px;text-align:center;color:white;">
+    <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#93c5fd;margin-bottom:12px;">Stay Connected</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:12px;">Follow Zenova</h2>
+    <p style="color:#94a3b8;margin-bottom:32px;">Get the latest updates, tips, and early access to new products.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://www.instagram.com/zenovaofficial188/" target="_blank" class="brand-btn brand-btn-primary" style="text-decoration:none;">📸 Instagram</a>
+      <a href="https://web.facebook.com/profile.php?id=61588573439813" target="_blank" class="brand-btn brand-btn-primary" style="text-decoration:none;">👥 Facebook</a>
+      <a href="https://www.tiktok.com/@zenovaofficial188" target="_blank" class="brand-btn brand-btn-primary" style="text-decoration:none;">🎵 TikTok</a>
+      <a href="https://whatsapp.com/channel/0029VbCH1j60wak1HKVmfG3I" target="_blank" class="brand-btn brand-btn-primary" style="text-decoration:none;background:#25d366;">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <footer style="background:#060f1e;color:white;padding:24px 40px;text-align:center;">
+    <p style="color:#64748b;font-size:0.82rem;">© 2025 Zenova Study · A Zenova Brand · zenovaofficial188@gmail.com</p>
+  </footer>
+</div>
+
+<!-- ====================== JAVASCRIPT ====================== -->
+<script>
+  // ---- STATE ----
+  let state = {
+    profile: { name: '', email: '', school: '', level: '', bio: '' },
+    sessions: [],
+    goals: [],
+    exams: [],
+    topics: []
+  };
+
+  // Load from localStorage
+  try {
+    const saved = localStorage.getItem('zenova-state');
+    if (saved) state = { ...state, ...JSON.parse(saved) };
+  } catch(e) {}
+
+  function save() {
+    try { localStorage.setItem('zenova-state', JSON.stringify(state)); } catch(e) {}
+  }
+
+  // ---- NAVIGATION ----
+  function showPage(pageId, linkEl) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    if (linkEl) linkEl.classList.add('active');
+    window.scrollTo(0, 0);
+    if (pageId === 'timetable') renderTimetable();
+    if (pageId === 'goals') renderGoals();
+    if (pageId === 'exams') renderExams();
+    if (pageId === 'syllabus') renderTopics();
+    if (pageId === 'profile') loadProfileForm();
+    updateProfileStats();
+  }
+
+  // ---- QUOTES ----
+  const quotes = [
+    '"Success is the sum of small efforts, repeated day in and day out." — Robert Collier',
+    '"The secret of getting ahead is getting started." — Mark Twain',
+    '"Don\'t watch the clock; do what it does. Keep going." — Sam Levenson',
+    '"You don\'t have to be great to start, but you have to start to be great." — Zig Ziglar',
+    '"Believe you can and you\'re halfway there." — Theodore Roosevelt',
+    '"Hard work beats talent when talent doesn\'t work hard." — Tim Notke',
+    '"Education is the most powerful weapon which you can use to change the world." — Nelson Mandela',
+    '"Your future is created by what you do today, not tomorrow." — Robert Kiyosaki',
+    '"Success doesn\'t come from what you do occasionally; it comes from what you do consistently." — Marie Forleo',
+    '"Push yourself, because no one else is going to do it for you."',
+  ];
+
+  function setDailyQuote() {
+    const day = new Date().getDay();
+    document.getElementById('daily-quote').textContent = quotes[day % quotes.length];
+  }
+
+  setDailyQuote();
+
+  // ---- REMINDER ----
+  function showReminder() {
+    const now = new Date();
+    const upcoming = state.exams.filter(e => {
+      const diff = new Date(e.date) - now;
+      return diff > 0 && diff < 7 * 24 * 3600 * 1000;
+    });
+    const pendingGoals = state.goals.filter(g => !g.done).length;
+    let msg = '';
+    if (upcoming.length > 0) msg = `${upcoming[0].name} is coming up!`;
+    else if (pendingGoals > 0) msg = `You have ${pendingGoals} pending goal${pendingGoals>1?'s':''}!`;
+    else msg = 'Keep up the great work! Stay consistent.';
+    notify('⏰ Reminder', msg);
+  }
+
+  function notify(title, body) {
+    const n = document.getElementById('notification');
+    document.getElementById('notif-title').textContent = title;
+    document.getElementById('notif-body').textContent = body;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 4000);
+  }
+
+  // ---- PROFILE ----
+  function loadProfileForm() {
+    const p = state.profile;
+    document.getElementById('prof-name').value = p.name || '';
+    document.getElementById('prof-email').value = p.email || '';
+    document.getElementById('prof-school').value = p.school || '';
+    document.getElementById('prof-level').value = p.level || '';
+    document.getElementById('prof-bio').value = p.bio || '';
+    updateProfileDisplay();
+  }
+
+  function saveProfile() {
+    state.profile = {
+      name: document.getElementById('prof-name').value || 'Your Name',
+      email: document.getElementById('prof-email').value || 'your@email.com',
+      school: document.getElementById('prof-school').value,
+      level: document.getElementById('prof-level').value,
+      bio: document.getElementById('prof-bio').value
+    };
+    save();
+    updateProfileDisplay();
+    notify('✅ Saved!', 'Your profile has been updated.');
+  }
+
+  function updateProfileDisplay() {
+    const p = state.profile;
+    document.getElementById('profile-display-name').textContent = p.name || 'Your Name';
+    document.getElementById('profile-display-email').textContent = p.email || 'your@email.com';
+    updateProfileStats();
+  }
+
+  function updateProfileStats() {
+    const done = state.goals.filter(g => g.done).length;
+    const pct = state.goals.length ? Math.round((done / state.goals.length) * 100) : 0;
+    document.getElementById('ps-goals').textContent = state.goals.length;
+    document.getElementById('ps-exams').textContent = state.exams.length;
+    document.getElementById('ps-progress').textContent = pct + '%';
+  }
+
+  // ---- TIMETABLE ----
+  const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+  function addSession() {
+    const subj = document.getElementById('tt-subject').value.trim();
+    const day = document.getElementById('tt-day').value;
+    const start = document.getElementById('tt-start').value;
+    const end = document.getElementById('tt-end').value;
+    if (!subj || !start || !end) { notify('⚠️ Missing Info', 'Please fill subject and times.'); return; }
+    state.sessions.push({ id: Date.now(), subj, day, start, end });
+    save();
+    document.getElementById('tt-subject').value = '';
+    document.getElementById('tt-start').value = '';
+    document.getElementById('tt-end').value = '';
+    renderTimetable();
+    notify('✅ Added!', `${subj} added on ${day}.`);
+  }
+
+  function renderTimetable() {
+    const view = document.getElementById('timetable-view');
+    view.innerHTML = DAYS.map(day => {
+      const daySessions = state.sessions.filter(s => s.day === day);
+      return `<div class="day-col">
+        <div class="day-col-header">${day.slice(0,3)}</div>
+        <div class="day-col-body">
+          ${daySessions.length === 0 ? '<div style="color:#94a3b8;font-size:0.75rem;text-align:center;padding-top:8px;">Empty</div>' :
+            daySessions.map(s => `
+              <div class="tt-session">
+                <span title="${s.start}–${s.end}">${s.subj}</span>
+                <button onclick="removeSession(${s.id})">✕</button>
+              </div>
+            `).join('')}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function removeSession(id) {
+    state.sessions = state.sessions.filter(s => s.id !== id);
+    save();
+    renderTimetable();
+  }
+
+  // ---- GOALS ----
+  function addGoal() {
+    const title = document.getElementById('goal-title').value.trim();
+    const date = document.getElementById('goal-date').value;
+    const cat = document.getElementById('goal-cat').value;
+    const notes = document.getElementById('goal-notes').value.trim();
+    if (!title) { notify('⚠️ Missing Info', 'Please enter a goal title.'); return; }
+    state.goals.push({ id: Date.now(), title, date, cat, notes, done: false });
+    save();
+    document.getElementById('goal-title').value = '';
+    document.getElementById('goal-date').value = '';
+    document.getElementById('goal-notes').value = '';
+    renderGoals();
+    notify('🎯 Goal Added!', title);
+  }
+
+  function renderGoals() {
+    const done = state.goals.filter(g => g.done).length;
+    const pct = state.goals.length ? Math.round((done / state.goals.length) * 100) : 0;
+    document.getElementById('goals-total').textContent = state.goals.length;
+    document.getElementById('goals-done').textContent = done;
+    document.getElementById('goals-pct').textContent = pct + '%';
+    updateProfileStats();
+
+    const list = document.getElementById('goals-list');
+    if (state.goals.length === 0) { list.innerHTML = '<div class="reminder-banner">No goals yet. Add your first goal above! 🎯</div>'; return; }
+    list.innerHTML = state.goals.map(g => `
+      <div class="item-row" style="${g.done ? 'opacity:0.6;' : ''}">
+        <div class="item-info">
+          <div class="item-title" style="${g.done ? 'text-decoration:line-through;' : ''}">${g.title}</div>
+          <div class="item-sub">${g.cat}${g.date ? ' · Target: ' + g.date : ''}${g.notes ? ' · ' + g.notes : ''}</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          ${!g.done ? `<button class="btn-complete" onclick="completeGoal(${g.id})">✓ Done</button>` : '<span style="color:var(--success);font-size:0.8rem;font-weight:600;">✓ Complete</span>'}
+          <button class="btn-delete" onclick="removeGoal(${g.id})">🗑</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function completeGoal(id) {
+    const g = state.goals.find(g => g.id === id);
+    if (g) { g.done = true; save(); renderGoals(); notify('🎉 Goal Done!', g.title); }
+  }
+
+  function removeGoal(id) {
+    state.goals = state.goals.filter(g => g.id !== id);
+    save();
+    renderGoals();
+  }
+
+  // ---- EXAMS ----
+  function addExam() {
+    const name = document.getElementById('exam-name').value.trim();
+    const subject = document.getElementById('exam-subject').value.trim();
+    const date = document.getElementById('exam-date').value;
+    if (!name || !date) { notify('⚠️ Missing Info', 'Please enter exam name and date.'); return; }
+    state.exams.push({ id: Date.now(), name, subject, date });
+    save();
+    document.getElementById('exam-name').value = '';
+    document.getElementById('exam-subject').value = '';
+    document.getElementById('exam-date').value = '';
+    renderExams();
+    notify('📅 Exam Added!', name);
+    updateProfileStats();
+  }
+
+  function renderExams() {
+    const list = document.getElementById('exams-list');
+    if (state.exams.length === 0) { list.innerHTML = '<div class="reminder-banner">No exams added yet. Add your first exam above! ⏳</div>'; return; }
+    list.innerHTML = state.exams.map(e => {
+      const cd = getCountdown(e.date);
+      return `
+        <div class="countdown-card">
+          <div>
+            <div class="exam-name">${e.name}</div>
+            <div class="exam-sub">${e.subject || ''}</div>
+            <div class="exam-sub" style="margin-top:6px;">${new Date(e.date).toLocaleString()}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
+            <div class="countdown-digits">
+              <div class="cd-unit"><div class="cd-num">${cd.d}</div><div class="cd-label">Days</div></div>
+              <div class="cd-unit"><div class="cd-num">${cd.h}</div><div class="cd-label">Hrs</div></div>
+              <div class="cd-unit"><div class="cd-num">${cd.m}</div><div class="cd-label">Min</div></div>
+              <div class="cd-unit"><div class="cd-num">${cd.s}</div><div class="cd-label">Sec</div></div>
+            </div>
+            <button class="btn-delete" onclick="removeExam(${e.id})" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);">🗑 Remove</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function getCountdown(dateStr) {
+    const diff = new Date(dateStr) - new Date();
+    if (diff <= 0) return { d: '00', h: '00', m: '00', s: '00' };
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2, '0');
+    return { d: pad(d), h: pad(h), m: pad(m), s: pad(s) };
+  }
+
+  function removeExam(id) {
+    state.exams = state.exams.filter(e => e.id !== id);
+    save();
+    renderExams();
+    updateProfileStats();
+  }
+
+  // Live countdown
+  setInterval(() => {
+    const page = document.getElementById('page-exams');
+    if (page.classList.contains('active')) renderExams();
+  }, 1000);
+
+  // ---- SYLLABUS ----
+  function addTopic() {
+    const subj = document.getElementById('syl-subject').value.trim();
+    const topic = document.getElementById('syl-topic').value.trim();
+    if (!subj || !topic) { notify('⚠️ Missing Info', 'Please enter subject and topic.'); return; }
+    state.topics.push({ id: Date.now(), subj, topic, done: false });
+    save();
+    document.getElementById('syl-topic').value = '';
+    renderTopics();
+    notify('📚 Topic Added!', `${topic} (${subj})`);
+  }
+
+  function renderTopics() {
+    const done = state.topics.filter(t => t.done).length;
+    const pct = state.topics.length ? Math.round((done / state.topics.length) * 100) : 0;
+    document.getElementById('syl-total').textContent = state.topics.length;
+    document.getElementById('syl-done').textContent = done;
+    document.getElementById('syl-pct').textContent = pct + '%';
+
+    const list = document.getElementById('topics-list');
+    if (state.topics.length === 0) { list.innerHTML = '<div class="reminder-banner">No topics yet. Start adding your syllabus topics above! 📚</div>'; return; }
+
+    // Group by subject
+    const grouped = {};
+    state.topics.forEach(t => {
+      if (!grouped[t.subj]) grouped[t.subj] = [];
+      grouped[t.subj].push(t);
+    });
+
+    list.innerHTML = Object.entries(grouped).map(([subj, topics]) => {
+      const subjDone = topics.filter(t => t.done).length;
+      const subjPct = Math.round((subjDone / topics.length) * 100);
+      return `
+        <div class="card" style="margin-bottom:16px;">
+          <h3>📖 ${subj}
+            <span style="font-size:0.8rem;font-weight:400;color:var(--gray);margin-left:auto;">${subjDone}/${topics.length} covered</span>
+          </h3>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:${subjPct}%"></div></div>
+          <div style="margin-top:16px;">
+            ${topics.map(t => `
+              <div class="topic-row ${t.done ? 'done' : ''}">
+                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTopic(${t.id})">
+                <span class="topic-text">${t.topic}</span>
+                <button class="btn-delete" onclick="removeTopic(${t.id})">🗑</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleTopic(id) {
+    const t = state.topics.find(t => t.id === id);
+    if (t) { t.done = !t.done; save(); renderTopics(); }
+  }
+
+  function removeTopic(id) {
+    state.topics = state.topics.filter(t => t.id !== id);
+    save();
+    renderTopics();
+  }
+
+  // ---- INIT ----
+  updateProfileDisplay();
+  renderTimetable();
+</script>
+</body>
+</html>
